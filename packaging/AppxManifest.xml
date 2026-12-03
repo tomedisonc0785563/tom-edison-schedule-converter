@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppxManifest.xml — template for the Microsoft Store (MSIX) package.
+     Fill in the three REPLACE-WITH-... values from Partner Center after
+     reserving the app name (Partner Center > the app > Product identity):
+       Identity Name, Publisher (the CN string), PublisherDisplayName.
+     The Store re-signs the package on upload, so no code-signing
+     certificate is needed to submit it.
+     Version is four parts and must end in .0 — bump it on every
+     submission (1.4.0.0, 1.4.1.0, ...).
+     The icon files under Assets\ do not exist yet — create them first
+     (see packaging\README.md for the exact sizes) and drop them in
+     the same folder as this manifest when you pack the MSIX. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
+  <Identity Name="REPLACE-WITH-PARTNER-CENTER-IDENTITY-NAME"
+            Publisher="CN=REPLACE-WITH-PARTNER-CENTER-PUBLISHER-CN"
+            Version="1.4.0.0" />
+  <Properties>
+    <DisplayName>Tom Edison Schedule Converter</DisplayName>
+    <PublisherDisplayName>REPLACE-WITH-PARTNER-CENTER-PUBLISHER-DISPLAY-NAME</PublisherDisplayName>
+    <Description>Turns Catertrax cover sheets and invoices into a driver's schedule, as an Excel file or a new tab in your Google Sheet.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="Tom Edison Schedule Converter.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Tom Edison Schedule Converter"
+                          Description="Turns Catertrax cover sheets and invoices into a driver's schedule."
+                          BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"
+                         Square71x71Logo="Assets\Square71x71Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <!-- runFullTrust: the app is a desktop (Win32) program built with
+         Python/tkinter — it needs normal desktop privileges to read
+         the files the user picks and write the schedule. Justification
+         for Partner Center (under 500 characters) is in
+         packaging\README.md. -->
+    <rescap:Capability Name="runFullTrust" />
+    <!-- internetClient: the Google Sheets API and the Google sign-in
+         page in the browser. -->
+    <Capability Name="internetClient" />
+  </Capabilities>
+</Package>
