@@ -1,0 +1,11 @@
+PyMuPDF>=1.23
+pytesseract>=0.3.10
+pdf2image>=1.16
+Pillow>=10.0
+pandas>=2.0
+openpyxl>=3.1
+# Google Sheets output (v1.3): Submit writes a new tab in Tom's
+# Google Sheet. Needs credentials.json next to app.py — see
+# GOOGLE_SHEETS_SETUP.md.
+gspread>=5.12
+google-auth-oauthlib>=1.2

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# PyInstaller build output
+dist/
+build/
+*.spec
+
+# App outputs — every .xlsx the converter writes holds real order data,
+# so none of them belong in the repo (except the fictional sample below)
+*.xlsx
+!sample_output.xlsx
+
+# Google sign-in files — never commit these
+credentials.json
+token.json
+sheet_config.json
+.env
+
+# Personal / workplace docs that live next to the project, not in it
+Extra_Tasks_Phone_Note.txt
+Workplace_Presentation_OnePager.*
+guest_count_lookback.md
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
