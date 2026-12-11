@@ -1402,15 +1402,15 @@
         name: sheetNameFor(day), fitToPage: true,
         freeze: { split: 14, topLeft: "A15" },
         cols: { A: 16.38, B: 16.5, D: 8.0, F: 8.75, G: 27.5, H: 34.5, I: 35.88,
-                J: 36.13, K: 19.25, L: 9.38, M: 34.5, N: 34.5 },
+        J: 36.13, K: 19.25, L: 9.38, M: 34.5, N: 34.5 },
         merges: ["A1:M1", "N1:O1"]
       });
       for (let c = 1; c <= 13; c++) sheet.set(1, c, null, F.white);
       sheet.set(1, 14, "Rules and Conditions", F.whitePlain);
       sheet.setHeight(1, 20.25);
       const HEADERS = [null, "GC Sales Contact", null, "Ready", "Ship ", "Arrival ",
-                       "Customer", "Address", "Floor . Room", "Contact ",
-                       "Guest Count", "Order #", "Notes", null, null];
+                 "Customer", "Address", "Floor . Room", "Contact ",
+                 "Guest Count", "Order #", "Notes", null, null];
       HEADERS.forEach((title, idx) => {
         sheet.set(14, idx + 1, title, (idx + 1 === 8 || idx + 1 === 9) ? F.headRed : F.head);
       });
@@ -1419,8 +1419,8 @@
       rows.forEach(r => {
         const isPickup = !!r.pickup;
         const values = [r.driver, r.sales, null, r.ready, r.ship, r.arrival,
-                        r.customer, r.address, r.floor_room, r.contact,
-                        r.guest, r.order, r.notes, r.review || null, null];
+                r.customer, r.address, r.floor_room, r.contact,
+                r.guest, r.order, r.notes, r.review || null, null];
         values.forEach((value, idx) => {
           const col = idx + 1;
           let s;
@@ -1429,7 +1429,7 @@
             if (col === 4 && isT) s = isPickup ? F.readyTRed : F.readyT;
             else s = isT ? (isPickup ? F.timeRed : F.time) : (isPickup ? F.timeTxtRed : F.timeTxt);
             sheet.set(rowNo, col, isT ? value / 1440 : value, s);
-          } else if (col === 14 && r.review) {
+          } else if (col === 14) {
             sheet.set(rowNo, col, value, F.body);
           } else if (col === 13 && typeof value === "string" &&
                      (value === "Same day Pickup" || value.indexOf("Order Set Up") === 0)) {
@@ -1438,6 +1438,7 @@
             sheet.set(rowNo, col, value, isPickup ? F.bodyRed : F.body);
           }
         });
+        
         rowNo += 1;
       });
       const last = rowNo - 1;
