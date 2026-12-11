@@ -1057,7 +1057,7 @@
         if (srcLines.length) html = srcLines.join("\n");
       }
       const lines = extractTextLines(html).map(l =>
-        l.replace(/�/g, "").replace(/\s+/g, " ").trim()
+        l.replace(/ /g, "").replace(/\s+/g, " ").trim()
       ).filter(l => l !== "");
       return splitLabelLines(lines);
     }
@@ -1402,14 +1402,14 @@
         name: sheetNameFor(day), fitToPage: true,
         freeze: { split: 14, topLeft: "A15" },
         cols: { A: 16.38, B: 16.5, D: 8.0, F: 8.75, G: 27.5, H: 34.5, I: 35.88,
-                J: 36.13, K: 11.0, L: 19.25, M: 9.38, N: 34.5, O: 34.5 },
-        merges: ["A1:N1", "O1:P1", "J14:K14"]
+                J: 36.13, K: 19.25, L: 9.38, M: 34.5, N: 34.5 },
+        merges: ["A1:M1", "N1:O1"]
       });
-      for (let c = 1; c <= 14; c++) sheet.set(1, c, null, F.white);
-      sheet.set(1, 15, "Rules and Conditions", F.whitePlain);
+      for (let c = 1; c <= 13; c++) sheet.set(1, c, null, F.white);
+      sheet.set(1, 14, "Rules and Conditions", F.whitePlain);
       sheet.setHeight(1, 20.25);
       const HEADERS = [null, "GC Sales Contact", null, "Ready", "Ship ", "Arrival ",
-                       "Customer", "Address", "Floor . Room", "Contact ", null,
+                       "Customer", "Address", "Floor . Room", "Contact ",
                        "Guest Count", "Order #", "Notes", null, null];
       HEADERS.forEach((title, idx) => {
         sheet.set(14, idx + 1, title, (idx + 1 === 8 || idx + 1 === 9) ? F.headRed : F.head);
@@ -1420,7 +1420,7 @@
         const isPickup = !!r.pickup;
         const values = [r.driver, r.sales, null, r.ready, r.ship, r.arrival,
                         r.customer, r.address, r.floor_room, r.contact,
-                        null, r.guest, r.order, r.notes, r.review || null, null];
+                        r.guest, r.order, r.notes, r.review || null, null];
         values.forEach((value, idx) => {
           const col = idx + 1;
           let s;
@@ -1429,23 +1429,22 @@
             if (col === 4 && isT) s = isPickup ? F.readyTRed : F.readyT;
             else s = isT ? (isPickup ? F.timeRed : F.time) : (isPickup ? F.timeTxtRed : F.timeTxt);
             sheet.set(rowNo, col, isT ? value / 1440 : value, s);
-          } else if (col === 15 && r.review) {
+          } else if (col === 14 && r.review) {
             sheet.set(rowNo, col, value, F.body);
-          } else if (col === 14 && typeof value === "string" &&
+          } else if (col === 13 && typeof value === "string" &&
                      (value === "Same day Pickup" || value.indexOf("Order Set Up") === 0)) {
             sheet.set(rowNo, col, value, isPickup ? F.noteRed : F.noteBody);
           } else {
             sheet.set(rowNo, col, value, isPickup ? F.bodyRed : F.body);
           }
         });
-        sheet.merges.push("J" + rowNo + ":K" + rowNo);
         rowNo += 1;
       });
       const last = rowNo - 1;
-      sheet.merges.push("A15:N15");
-      if (last >= 16) sheet.merges.push("A" + (last + 1) + ":N" + (last + 1));
+      sheet.merges.push("A15:M15");
+      if (last >= 16) sheet.merges.push("A" + (last + 1) + ":M" + (last + 1));
       sheet.setHeight(15, 11.25);
-      sheet.autoFilter = "A15:P" + last;
+      sheet.autoFilter = "A15:O" + last;
       return book.build(sheet);
     }
     /* ================================================================
@@ -1630,7 +1629,7 @@
       "Arrival Time","Guest Count","Address","City","Postal Code","Floor","Room #","Event Name",
       "Day Number","Sales Person","Check"];
     const DRIVER_COLUMNS = ["Driver","GC Sales Contact","Vehicle","Ready","Ship","Arrival","Customer",
-      "Address","Floor, Room","Contact","","Guest Count","Order #","Notes","Check"];
+      "Address","Floor, Room","Contact","Guest Count","Order #","Notes","Check"];
     const COLUMN_WIDTHS = { "Date":22,"Order No":11,"Event Contact":20,"Shipped By":18,"Food Ready":12,
       "Ship Time":12,"Arrival Time":13,"Guest Count":12,"Address":30,"City":13,"Postal Code":12,
       "Floor":22,"Room #":20,"Event Name":20,"Day Number":20,"Sales Person":13,"Check":30,
@@ -1679,10 +1678,6 @@
       });
       const lastRow = rows.length + 1, lastCol = letter(columns.length - 1);
       sheet.autoFilter = "A1:" + lastCol + lastRow;
-      if (columns.indexOf("") !== -1) {
-        const blank = columns.indexOf(""); // 0-based index of the blank column
-        for (let r = 1; r <= lastRow; r++) sheet.merges.push(letter(blank - 1) + r + ":" + letter(blank) + r);
-      }
       return book.build(sheet);
     }
 
